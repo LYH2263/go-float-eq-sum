@@ -1,5 +1,7 @@
 package money
 
+import "math"
+
 func Sum(xs []float64) float64 {
 	var s float64
 	for _, x := range xs {
@@ -9,6 +11,5 @@ func Sum(xs []float64) float64 {
 }
 
 func Equal(a, b float64) bool {
-	// BUG: exact equality
-	return a == b
+	return math.Abs(a-b) < 1e-9
 }
